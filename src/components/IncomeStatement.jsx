@@ -5,53 +5,77 @@ import { DocumentLayout } from './DocumentLayout';
 export function IncomeStatement() {
     const { incomeItems, setIncomeItems } = useAccounting();
 
-    const addItem = (type) => {
-        const list = incomeItems[type];
+    const addItem = (category, type) => {
+        const list = incomeItems[category][type];
         const newId = Math.max(0, ...list.map(i => i.id)) + 1;
+
         setIncomeItems({
             ...incomeItems,
-            [type]: [...list, { id: newId, name: '', amount: '' }]
+            [category]: {
+                ...incomeItems[category],
+                [type]: [...list, { id: newId, name: '', amount: '' }]
+            }
         });
     };
 
-    const updateItem = (type, id, field, value) => {
+    const updateItem = (category, type, id, field, value) => {
         setIncomeItems({
             ...incomeItems,
-            [type]: incomeItems[type].map(i => i.id === id ? { ...i, [field]: value } : i)
+            [category]: {
+                ...incomeItems[category],
+                [type]: incomeItems[category][type].map(i => i.id === id ? { ...i, [field]: value } : i)
+            }
         });
     };
 
-    const totalExpenses = incomeItems.expenses.reduce((sum, i) => sum + (parseFloat(i.amount) || 0), 0);
-    const totalRevenue = incomeItems.revenue.reduce((sum, i) => sum + (parseFloat(i.amount) || 0), 0);
-    const result = totalRevenue - totalExpenses;
+    const getSectionTotal = (items) => items.reduce((sum, i) => sum + (parseFloat(i.amount) || 0), 0);
 
-    const renderSection = (title, type, items, total, color) => (
-        <div className="glass-panel" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-            <div style={{ padding: '1rem', background: color, color: 'white', borderTopLeftRadius: 'var(--radius-lg)', borderTopRightRadius: 'var(--radius-lg)', display: 'flex', justifyContent: 'space-between' }}>
-                <h3>{title}</h3>
-                <span>{total.toFixed(2)} €</span>
+    // Totals Calculation
+    const expCharges = getSectionTotal(incomeItems.exploitation.charges);
+    const expProduits = getSectionTotal(incomeItems.exploitation.produits);
+    const resultExploitation = expProduits - expCharges;
+
+    const finCharges = getSectionTotal(incomeItems.financier.charges);
+    const finProduits = getSectionTotal(incomeItems.financier.produits);
+    const resultFinancier = finProduits - finCharges;
+
+    const excCharges = getSectionTotal(incomeItems.exceptionnel.charges);
+    const excProduits = getSectionTotal(incomeItems.exceptionnel.produits);
+    const resultExceptionnel = excProduits - excCharges;
+
+    const netResult = resultExploitation + resultFinancier + resultExceptionnel;
+
+    const RenderCategory = ({ title, charges, produits, result, categoryKey }) => (
+        <div className="glass-panel" style={{ marginBottom: '1.5rem', padding: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '2px solid var(--color-border)', paddingBottom: '0.5rem' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-primary)' }}>{title}</h3>
+                <span style={{ fontWeight: 'bold' }}>Résultat : <span style={{ color: result >= 0 ? '#166534' : '#b91c1c' }}>{result.toFixed(2)}</span></span>
             </div>
-            <div style={{ padding: '1rem', flex: 1, overflow: 'auto' }}>
-                {items.map(item => (
-                    <div key={item.id} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <input
-                            value={item.name}
-                            onChange={e => updateItem(type, item.id, 'name', e.target.value)}
-                            placeholder="Poste..."
-                            style={{ flex: 2 }}
-                        />
-                        <input
-                            type="number"
-                            value={item.amount}
-                            onChange={e => updateItem(type, item.id, 'amount', e.target.value)}
-                            placeholder="0.00"
-                            style={{ flex: 1, textAlign: 'right' }}
-                        />
-                    </div>
-                ))}
-                <button className="btn btn-outline" onClick={() => addItem(type)} style={{ width: '100%', marginTop: '0.5rem', borderStyle: 'dashed' }}>
-                    <Plus size={16} /> Ajouter
-                </button>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+                {/* CHARGES */}
+                <div>
+                    <h4 style={{ fontSize: '0.85rem', color: '#ef4444', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Charges ({getSectionTotal(charges).toFixed(2)})</h4>
+                    {charges.map(item => (
+                        <div key={item.id} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                            <input value={item.name} onChange={e => updateItem(categoryKey, 'charges', item.id, 'name', e.target.value)} placeholder="Intitulé..." style={{ flex: 2, padding: '0.25rem', fontSize: '0.9rem' }} />
+                            <input type="number" value={item.amount} onChange={e => updateItem(categoryKey, 'charges', item.id, 'amount', e.target.value)} placeholder="0.00" style={{ flex: 1, textAlign: 'right', padding: '0.25rem', fontSize: '0.9rem' }} />
+                        </div>
+                    ))}
+                    <button onClick={() => addItem(categoryKey, 'charges')} style={{ fontSize: '0.75rem', color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer' }}>+ Charge</button>
+                </div>
+
+                {/* PRODUITS */}
+                <div>
+                    <h4 style={{ fontSize: '0.85rem', color: '#166534', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Produits ({getSectionTotal(produits).toFixed(2)})</h4>
+                    {produits.map(item => (
+                        <div key={item.id} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                            <input value={item.name} onChange={e => updateItem(categoryKey, 'produits', item.id, 'name', e.target.value)} placeholder="Intitulé..." style={{ flex: 2, padding: '0.25rem', fontSize: '0.9rem' }} />
+                            <input type="number" value={item.amount} onChange={e => updateItem(categoryKey, 'produits', item.id, 'amount', e.target.value)} placeholder="0.00" style={{ flex: 1, textAlign: 'right', padding: '0.25rem', fontSize: '0.9rem' }} />
+                        </div>
+                    ))}
+                    <button onClick={() => addItem(categoryKey, 'produits')} style={{ fontSize: '0.75rem', color: '#166534', background: 'none', border: 'none', cursor: 'pointer' }}>+ Produit</button>
+                </div>
             </div>
         </div>
     );
@@ -60,14 +84,33 @@ export function IncomeStatement() {
         <DocumentLayout
             title="Compte de Résultat"
             actions={
-                <div style={{ padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-md)', background: result >= 0 ? '#dcfce7' : '#fee2e2', color: result >= 0 ? '#166534' : '#b91c1c', fontSize: '0.875rem', fontWeight: 600 }}>
-                    {result >= 0 ? `BÉNÉFICE: ${result.toFixed(2)}` : `PERTE: ${result.toFixed(2)}`}
+                <div style={{ padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-md)', background: netResult >= 0 ? '#dcfce7' : '#fee2e2', color: netResult >= 0 ? '#166534' : '#b91c1c', fontSize: '1rem', fontWeight: 700 }}>
+                    RÉSULTAT NET: {netResult.toFixed(2)} €
                 </div>
             }
         >
-            <div style={{ display: 'flex', gap: '2rem', height: '100%' }}>
-                {renderSection('CHARGES', 'expenses', incomeItems.expenses, totalExpenses, '#ef4444')} {/* Red for Charges */}
-                {renderSection('PRODUITS', 'revenue', incomeItems.revenue, totalRevenue, '#22c55e')} {/* Green for Produits */}
+            <div style={{ paddingBottom: '2rem' }}>
+                <RenderCategory
+                    title="1. Exploitation"
+                    charges={incomeItems.exploitation.charges}
+                    produits={incomeItems.exploitation.produits}
+                    result={resultExploitation}
+                    categoryKey="exploitation"
+                />
+                <RenderCategory
+                    title="2. Financier"
+                    charges={incomeItems.financier.charges}
+                    produits={incomeItems.financier.produits}
+                    result={resultFinancier}
+                    categoryKey="financier"
+                />
+                <RenderCategory
+                    title="3. Exceptionnel"
+                    charges={incomeItems.exceptionnel.charges}
+                    produits={incomeItems.exceptionnel.produits}
+                    result={resultExceptionnel}
+                    categoryKey="exceptionnel"
+                />
             </div>
         </DocumentLayout>
     );
