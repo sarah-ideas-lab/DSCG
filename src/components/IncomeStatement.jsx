@@ -3,7 +3,12 @@ import { useAccounting } from '../context/AccountingContext';
 import { DocumentLayout } from './DocumentLayout';
 
 export function IncomeStatement() {
-    const { incomeItems, setIncomeItems } = useAccounting();
+    const { incomeItems, setIncomeItems, journalRows } = useAccounting();
+
+    // Filter for accounts starting with 6 or 7
+    const relevantEntries = journalRows.filter(row =>
+        row.compte && (row.compte.startsWith('6') || row.compte.startsWith('7'))
+    );
 
     const addItem = (category, type) => {
         const list = incomeItems[category][type];
@@ -90,6 +95,43 @@ export function IncomeStatement() {
             }
         >
             <div style={{ paddingBottom: '2rem' }}>
+
+                {/* Journal Entries Section */}
+                <div className="glass-panel" style={{ marginBottom: '2rem', padding: '1rem', border: '1px solid var(--color-primary)' }}>
+                    <h3 style={{ marginTop: 0, fontSize: '1rem', color: 'var(--color-primary)', borderBottom: '1px solid var(--color-border)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
+                        Écritures du Journal (Comptes 6 & 7)
+                    </h3>
+
+                    {relevantEntries.length === 0 ? (
+                        <div style={{ fontStyle: 'italic', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
+                            Aucune écriture de classe 6 ou 7 dans le journal.
+                        </div>
+                    ) : (
+                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                            <thead>
+                                <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
+                                    <th style={{ padding: '0.5rem' }}>Date</th>
+                                    <th style={{ padding: '0.5rem' }}>Cpt</th>
+                                    <th style={{ padding: '0.5rem' }}>Libellé</th>
+                                    <th style={{ padding: '0.5rem', textAlign: 'right' }}>Débit</th>
+                                    <th style={{ padding: '0.5rem', textAlign: 'right' }}>Crédit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {relevantEntries.map(row => (
+                                    <tr key={row.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                        <td style={{ padding: '0.25rem 0.5rem' }}>{row.date}</td>
+                                        <td style={{ padding: '0.25rem 0.5rem', fontWeight: 'bold' }}>{row.compte}</td>
+                                        <td style={{ padding: '0.25rem 0.5rem' }}>{row.label}</td>
+                                        <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: '#ef4444' }}>{row.debit && parseFloat(row.debit).toFixed(2)}</td>
+                                        <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: '#166534' }}>{row.credit && parseFloat(row.credit).toFixed(2)}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    )}
+                </div>
+
                 <RenderCategory
                     title="1. Exploitation"
                     charges={incomeItems.exploitation.charges}

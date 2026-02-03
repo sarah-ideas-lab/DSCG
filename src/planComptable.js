@@ -296,3 +296,111 @@ export const planComptable = [
     { compte: '796', libelle: 'Transferts de charges financières' },
     { compte: '797', libelle: 'Transferts de charges exceptionnelles' },
 ];
+
+export const PCG_STRUCTURE = [
+    {
+        id: '1',
+        label: 'Capitaux',
+        accounts: [
+            { code: '10', label: 'CAPITAL ET RÉSERVES' },
+            { code: '11', label: 'REPORT A NOUVEAU (solde créditeur ou débiteur)' },
+            { code: '12', label: 'RÉSULTAT DE L EXERCICE (bénéfice ou perte)' },
+            { code: '13', label: 'SUBVENTIONS D INVESTISSEMENT' },
+            { code: '14', label: 'PROVISIONS RÉGLEMENTÉES' },
+            { code: '15', label: 'PROVISIONS' },
+            { code: '16', label: 'EMPRUNTS ET DETTES ASSIMILÉES' },
+            { code: '17', label: 'DETTES RATTACHÉES A DES PARTICIPATIONS' },
+            { code: '18', label: 'COMPTES DE LIAISON DES ÉTABLISSEMENTS ET SOCIÉTÉS EN PARTICIPATION' }
+        ]
+    },
+    {
+        id: '2',
+        label: 'Immobilisations',
+        accounts: [
+            { code: '20', label: 'IMMOBILISATIONS INCORPORELLES' },
+            { code: '21', label: 'IMMOBILISATIONS CORPORELLES' },
+            { code: '22', label: 'IMMOBILISATIONS MISES EN CONCESSION' },
+            { code: '23', label: 'IMMOBILISATIONS EN COURS' },
+            { code: '25', label: 'PARTS DANS DES ENTREPRISES LIÉES ET CRÉANCES SUR DES ENTREPRISES LIÉES' },
+            { code: '26', label: 'PARTICIPATIONS ET CRÉANCES RATTACHÉES À DES PARTICIPATIONS' },
+            { code: '27', label: 'AUTRES IMMOBILISATIONS FINANCIÈRES' },
+            { code: '28', label: 'AMORTISSEMENTS DES IMMOBILISATIONS' },
+            { code: '29', label: 'DÉPRÉCIATIONS DES IMMOBILISATIONS' }
+        ]
+    },
+    {
+        id: '3',
+        label: 'Stocks et en-cours',
+        accounts: [
+            { code: '31', label: 'MATIÈRES PREMIÈRES (ET FOURNITURES)' },
+            { code: '32', label: 'AUTRES APPROVISIONNEMENTS' },
+            { code: '33', label: 'EN-COURS DE PRODUCTION DE BIENS' },
+            { code: '34', label: 'EN-COURS DE PRODUCTION DE SERVICES' },
+            { code: '35', label: 'STOCKS DE PRODUITS' },
+            { code: '36', label: 'compte à ouvrir, le cas échéant, sous l intitulé « stocks provenant d immobilisations »' },
+            { code: '37', label: 'STOCKS DE MARCHANDISES' },
+            { code: '38', label: 'STOCKS EN VOIE D ACHEMINEMENT, MIS EN DEPOT OU DONNES EN CONSIGNATION' },
+            { code: '39', label: 'DÉPRÉCIATIONS DES STOCKS ET EN-COURS' }
+        ]
+    },
+    {
+        id: '4',
+        label: 'Tiers',
+        accounts: [
+            { code: '40', label: 'FOURNISSEURS ET COMPTES RATTACHÉS' },
+            { code: '41', label: 'CLIENTS ET COMPTES RATTACHÉS' },
+            { code: '42', label: 'PERSONNEL ET COMPTES RATTACHÉS' },
+            { code: '43', label: 'SÉCURITÉ SOCIALE ET AUTRES ORGANISMES SOCIAUX' },
+            { code: '44', label: 'ETAT ET AUTRES COLLECTIVITÉS PUBLIQUES' },
+            { code: '45', label: 'GROUPE ET ASSOCIÉS' },
+            { code: '46', label: 'DÉBITEURS DIVERS ET CRÉDITEURS DIVERS' },
+            { code: '47', label: 'COMPTES TRANSITOIRES OU D ATTENTE' },
+            { code: '48', label: 'COMPTES DE RÉGULARISATION' },
+            { code: '49', label: 'DÉPRÉCIATIONS DES COMPTES DE TIERS' }
+        ]
+    },
+    {
+        id: '5',
+        label: 'Comptes financiers',
+        accounts: [
+            { code: '50', label: 'VALEURS MOBILIÈRES DE PLACEMENT' },
+            { code: '51', label: 'BANQUES, ÉTABLISSEMENTS FINANCIERS ET ASSIMILÉS' },
+            { code: '52', label: 'INSTRUMENTS FINANCIERS À TERME ET JETONS DÉTENUS' },
+            { code: '53', label: 'CAISSE' },
+            { code: '54', label: 'RÉGIES D AVANCE ET ACCRÉDITIFS' },
+            { code: '58', label: 'VIREMENTS INTERNES' },
+            { code: '59', label: 'DÉPRÉCIATIONS DES COMPTES FINANCIERS' }
+        ]
+    },
+    {
+        id: '6',
+        label: 'Charges',
+        accounts: [
+            { code: '60', label: 'ACHATS (sauf 603)' },
+            { code: '61', label: 'Services extérieurs' },
+            { code: '62', label: 'Autres services extérieurs' },
+            { code: '63', label: 'IMPÔTS, TAXES ET VERSEMENTS ASSIMILÉS' },
+            { code: '64', label: 'CHARGES DE PERSONNEL' },
+            { code: '65', label: 'AUTRES CHARGES DE GESTION COURANTE' },
+            { code: '66', label: 'CHARGES FINANCIÈRES' },
+            { code: '67', label: 'CHARGES EXCEPTIONNELLES' },
+            { code: '68', label: 'DOTATIONS AUX AMORTISSEMENTS, DÉPRÉCIATIONS ET PROVISIONS' },
+            { code: '69', label: 'PARTICIPATION DES SALARIÉS - IMPÔTS SUR LES BÉNÉFICES ET ASSIMILÉS' }
+        ]
+    },
+    {
+        id: '7',
+        label: 'Produits',
+        accounts: [
+            { code: '70', label: 'VENTES DE PRODUITS FABRIQUÉS, PRESTATIONS DE SERVICES, MARCHANDISES' },
+            { code: '71', label: 'PRODUCTION STOCKÉE (OU DÉSTOCKAGE)' },
+            { code: '72', label: 'PRODUCTION IMMOBILISÉE' },
+            { code: '74', label: 'SUBVENTIONS D EXPLOITATION' },
+            { code: '75', label: 'AUTRES PRODUITS DE GESTION COURANTE' },
+            { code: '76', label: 'PRODUITS FINANCIERS' },
+            { code: '77', label: 'PRODUITS EXCEPTIONNELS' },
+            { code: '78', label: 'REPRISES SUR AMORTISSEMENTS, DÉPRÉCIATIONS ET PROVISIONS' },
+            { code: '79', label: 'TRANSFERTS DE CHARGES' }
+        ]
+    }
+];

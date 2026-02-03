@@ -9,15 +9,6 @@ export function AccountingProvider({ children }) {
         Array(20).fill(null).map((_, i) => ({ id: i + 1, date: '', compte: '', label: '', debit: '', credit: '' }))
     );
 
-    // Ledger State (Grand Livre)
-    const [ledgerAccounts, setLedgerAccounts] = useState([
-        { id: 1, name: 'Capital (101)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-        { id: 2, name: 'Banque (512)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-        { id: 3, name: 'Achats Marchandises (607)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-        { id: 4, name: 'Ventes Marchandises (707)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-        { id: 5, name: 'Fournisseurs (401)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-        { id: 6, name: 'Clients (411)', rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }] },
-    ]);
 
     // Balance Sheet State - Structured Standard Model
     const initialBalance = {
@@ -56,12 +47,6 @@ export function AccountingProvider({ children }) {
             // Reset Journal
             setJournalRows(Array(20).fill(null).map((_, i) => ({ id: i + 1, date: '', compte: '', label: '', debit: '', credit: '' })));
 
-            // Reset Ledger
-            setLedgerAccounts(accs => accs.map(a => ({
-                ...a,
-                rows: [{ id: 1, compte: '', label: '', debit: '', credit: '' }]
-            })));
-
             // Reset Balance (Restores initial structure)
             setBalanceItems(initialBalance);
 
@@ -72,7 +57,6 @@ export function AccountingProvider({ children }) {
 
     const value = {
         journalRows, setJournalRows,
-        ledgerAccounts, setLedgerAccounts,
         balanceItems, setBalanceItems,
         incomeItems, setIncomeItems,
         resetAll
