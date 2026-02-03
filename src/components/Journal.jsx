@@ -1,13 +1,27 @@
 import { Plus } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { DocumentLayout } from './DocumentLayout';
+import { planComptable } from '../planComptable';
 
 export function Journal() {
     const { journalRows, setJournalRows } = useAccounting();
 
     const updateRow = (id, field, value) => {
         setJournalRows(item =>
-            item.map(row => row.id === id ? { ...row, [field]: value } : row)
+            item.map(row => {
+                if (row.id !== id) return row;
+
+                const updatedRow = { ...row, [field]: value };
+
+                if (field === 'compte') {
+                    const account = planComptable.find(acc => acc.compte === value);
+                    if (account) {
+                        updatedRow.label = account.libelle;
+                    }
+                }
+
+                return updatedRow;
+            })
         );
     };
 
@@ -29,6 +43,14 @@ export function Journal() {
                 </button>
             }
         >
+            <datalist id="account-options">
+                {planComptable.map(acc => (
+                    <option key={acc.compte} value={acc.compte}>
+                        {acc.libelle}
+                    </option>
+                ))}
+            </datalist>
+
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                 <thead>
                     <tr style={{ borderBottom: '2px solid var(--color-border)', color: 'var(--color-text-muted)' }}>
@@ -54,6 +76,7 @@ export function Journal() {
                             <td style={{ padding: '0.5rem' }}>
                                 <input
                                     type="text"
+                                    list="account-options"
                                     value={row.compte}
                                     onChange={e => updateRow(row.id, 'compte', e.target.value)}
                                     placeholder="N° compte"
